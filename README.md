@@ -1,0 +1,57 @@
+# deixis-probe
+
+**Do English demonstratives track discourse activation? A test of one Columbia School hypothesis on 60 hand-collected tokens.**
+
+The hypothesis comes from a Columbia School Linguistics data-collection assignment: *this/these* signal a referent currently activated in the discourse; *that/those* signal one that is not. The assignment deliberately stopped before testing it. This repository runs the test.
+
+**Result: the hypothesis, as operationalised here, is not supported.** Under a manual semantic coding, window-active rates are 0.47 (proximal) vs 0.44 (distal), Fisher exact p = 1.00. Under a fully automatic lexical proxy, 0.15 vs 0.08, p = 0.69. The interesting part is *why* — see [REPORT.md](REPORT.md).
+
+```bash
+python -m deixis analyze                 # rerun the analysis (~0.1 s, pure stdlib)
+python -m unittest discover -s tests     # 16 tests
+python -m deixis.plots                   # regenerate the figure (needs matplotlib)
+```
+
+No dependencies for the analysis itself: Python standard library only. Fisher's exact test is implemented from the hypergeometric distribution and checked against known reference values (including Fisher's tea-tasting example).
+
+## Data
+
+`data/tokens.csv` — 60 determiner tokens (this 22, that 20, these 13, those 5), 30 from Austen's *Pride and Prejudice* (1813, Project Gutenberg 1342) and 30 from Twain's *Adventures of Huckleberry Finn* (1885, Gutenberg 76). Each row carries the preceding sentence (P), target sentence (T) and following sentence (F). Both sources are public domain.
+
+`data/manual_codes.csv` — the semantic coding: one judgement per token with a written justification. **Disclosure: the semantic coding was produced by a single AI-assisted coder, not by two independent human coders.** Every note is released so any reader can re-judge any token.
+
+## What is tested
+
+Activation is operationalised as *mentioned or evoked within the available window* — the preceding sentence plus the part of the target sentence before the demonstrative. That is all the context the released dataset carries, and it is the design's biggest limitation: the hypothesis itself says distal referents were mentioned *several sentences back*, i.e. outside this window. The report treats this asymmetry explicitly rather than hiding it.
+
+Two codings, two standards of evidence:
+
+| Coding | Proximal active | Distal active | Fisher p (2-sided) |
+|---|---|---|---|
+| semantic (manual) | 16/34 = 0.471 | 11/25 = 0.440 | 1.00 |
+| lexical (automatic) | 5/34 = 0.147 | 2/25 = 0.080 | 0.69 |
+
+The two codings agree on only 37/59 tokens (63%). 21 disagreements are lexical misses (synonym coreference, discourse deixis, morphological variants); 1 is a lexical false positive (a generic "a thing" matched as if it were the referent). The gap is a result in itself: **lexical recency is a poor proxy for discourse activation.**
+
+## Data audit findings
+
+Re-checking the 60 tokens against the collection's own inclusion criteria found:
+
+- **Token 34** ("We hadn't ever been *this rich* before") is a degree adverb, not a determiner. It is excluded from all analyses (n = 59).
+- **Token 57** ("find out something about *these two*") is an elliptical numeral NP, borderline against the pronoun exclusion. Kept in the main analysis, dropped in the sensitivity analysis.
+- Five tokens are generic/kind-referring ("those young ladies who…", "one of these regular summer storms"). They are not discourse anaphora at all; dropping them changes nothing (0.52 vs 0.50, p = 1.00).
+
+## Honest limits
+
+1. One-sentence window: systematically undercounts activation, especially for distal forms.
+2. n = 59, two 19th-century novels; Twain is literary dialect, not speech.
+3. Single AI-assisted semantic coder; no inter-coder reliability.
+4. A null result under this operationalisation is not a refutation of the hypothesis — it is a refutation of *this test of it*. The report says exactly which stronger test would be fair.
+
+## Related
+
+[bias-lens](https://github.com/momenhanyhisin-cloud/bias-lens) (auditing AI-text detectors) and [veritext](https://github.com/momenhanyhisin-cloud/veritext) (auditable text consistency checking). Same philosophy: state the hypothesis, show the evidence, audit your own instrument, publish the null results.
+
+## License
+
+MIT. Corpus sentences derive from public-domain Project Gutenberg editions. The token selection and coding come from a Columbia School Linguistics introductory-course assignment by Jin Xi (2026).
