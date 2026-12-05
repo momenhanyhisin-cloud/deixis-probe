@@ -1,5 +1,7 @@
 # deixis-probe
 
+[![ci](https://github.com/momenhanyhisin-cloud/deixis-probe/actions/workflows/ci.yml/badge.svg)](https://github.com/momenhanyhisin-cloud/deixis-probe/actions/workflows/ci.yml)
+
 **Do English demonstratives track discourse activation? A test of one Columbia School hypothesis on 60 hand-collected tokens.**
 
 The hypothesis comes from a Columbia School Linguistics data-collection assignment: *this/these* signal a referent currently activated in the discourse; *that/those* signal one that is not. The assignment deliberately stopped before testing it. This repository runs the test.
