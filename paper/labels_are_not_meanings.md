@@ -2,6 +2,10 @@
 
 **Jin Xi** · Zhengzhou University · research note / theory draft (companion to `deixis-probe`, `bias-lens`, `evidex`)
 
+**Status: proposal, not yet empirically tested.** The S metric and flip-rate distributions
+below are defined and illustrated from released audits, but no dedicated empirical study of
+S has been run; see the expansion protocol for the pre-registered plan.
+
 > Label key: [F] = fact grounded in a cited source or in the author's released repositories;
 > [P] = the author's proposal (original to this note); [D] = derived calculation from a
 > reported number; [I] = inference, explicitly flagged. Nothing here is presented as an
