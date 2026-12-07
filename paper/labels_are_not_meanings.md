@@ -74,10 +74,13 @@ rates" from a reporting nicety into a *validity criterion* [P].
 ## 4 Worked illustrations (released numbers only)
 
 **bias-lens.** T = {formal→casual register rewrite}, K = machine authorship (held constant: one
-model). Reported flag rates 0.50 (formal) vs 0.90 (casual); paired gap −0.40 with bootstrap 95%
-CI [−0.80, 0.00] [F]. Hence flip-rate point estimate 0.40 and S = 0.60 [D]; propagating the
-reported gap CI gives S CI ≈ [0.20, 1.00] [D]. The interval includes low stability: the
-"AI-generated" label is not validated as authorship at this sample size. We report S, not a
+model). Reported flag rates 0.50 (formal) vs 0.90 (casual), paired gap −0.40 with bootstrap 95%
+CI [−0.80, 0.00] [F]. **This gap is not a flip-rate.** It is the difference between two marginal
+flag rates; flip-rate counts items whose label changes *within a matched pair*. The two coincide
+only under conditions we have not established, so we deliberately report **no point estimate of
+S** for bias-lens [D]. What the released numbers license is the qualitative reading: at n = 10 the
+"AI-generated" label is not validated as authorship, and the next step is a paired design that
+computes flip-rate item by item rather than differencing two rates. We report the gap, not a
 claim of proven bias.
 
 **evidex.** T = {templated→real paraphrase}, K = support. The lexical signature gives every
@@ -105,7 +108,8 @@ category rather than an evaluation label [I].
    register rewrite preserves authorship) or the audit inherits the same validity problem.
 2. S depends on the chosen T; a narrow T can overstate stability. Pre-registration and multiple
    T families are required.
-3. Small samples: the bias-lens S CI is wide; the audit reports power, not certainty.
+3. Small samples: no S is reported for the released bias-lens numbers; once a paired design
+   exists, its CI at n = 10 will be wide. The audit reports power, not certainty.
 4. Falsifier: if an instrument shows high S across diverse, validated T yet still errs on
    held-out construct ground truth, stability is insufficient and the criterion must be
    augmented (e.g., with calibration or causal probes). We state this in advance.
