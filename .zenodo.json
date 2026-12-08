@@ -1,0 +1,23 @@
+{
+  "title": "deixis-probe",
+  "description": "Measures demonstrative density and compares human text against model output. 16 unit tests, run in CI on every push. The released comparison shows no separation between the two groups and is reported with its p-value; no detector claim is supported by it.",
+  "creators": [
+    {
+      "name": "Jin, Xi",
+      "orcid": "0009-0003-2131-501X",
+      "affiliation": "Zhengzhou University",
+      "type": "ProjectMember"
+    }
+  ],
+  "version": "0.1.0",
+  "access_right": "open",
+  "keywords": [
+    "deixis",
+    "authorship",
+    "evaluation",
+    "negative result"
+  ],
+  "license": "mit",
+  "upload_type": "software",
+  "language": "eng"
+}

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "deixis-probe"
+abstract: "Measures demonstrative density and compares human text against model output. The released comparison shows no separation and is reported with its p-value."
+authors:
+  - family-names: Jin
+    given-names: Xi
+    orcid: "https://orcid.org/0009-0003-2131-501X"
+    affiliation: "Zhengzhou University"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/momenhanyhisin-cloud/deixis-probe"
+keywords:
+  - deixis
+  - authorship
+  - evaluation
+  - negative result
