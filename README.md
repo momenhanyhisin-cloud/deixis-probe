@@ -50,6 +50,10 @@ Re-checking the 60 tokens against the collection's own inclusion criteria found:
 3. Single AI-assisted semantic coder; no inter-coder reliability.
 4. A null result under this operationalisation is not a refutation of the hypothesis — it is a refutation of *this test of it*. The report says exactly which stronger test would be fair.
 
+## Extension proposal
+
+A separate proposal applies the same coding discipline to claim attribution in academic abstracts: do "this study / these results" and "that literature / those studies" mark own-study vs prior-work reference? It is a proposal only — no data, no result. See [`docs/claim-attribution-extension.md`](docs/claim-attribution-extension.md).
+
 ## Related
 
 [bias-lens](https://github.com/momenhanyhisin-cloud/bias-lens) (auditing AI-text detectors) and [veritext](https://github.com/momenhanyhisin-cloud/veritext) (auditable text consistency checking). Same philosophy: state the hypothesis, show the evidence, audit your own instrument, publish the null results.
