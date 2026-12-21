@@ -54,6 +54,8 @@ Re-checking the 60 tokens against the collection's own inclusion criteria found:
 
 A separate proposal applies the same coding discipline to claim attribution in academic abstracts: do "this study / these results" and "that literature / those studies" mark own-study vs prior-work reference? It is a proposal only — no data, no result. See [`docs/claim-attribution-extension.md`](docs/claim-attribution-extension.md).
 
+A second proposal turns the activation construct into a coding manual: unit type, information status, centering status, distance in EDUs, competitor antecedents, and bias controls. It is also a proposal only — no data, no result. See [`docs/discourse-activation-manual.md`](docs/discourse-activation-manual.md).
+
 ## Related
 
 [bias-lens](https://github.com/momenhanyhisin-cloud/bias-lens) (auditing AI-text detectors) and [veritext](https://github.com/momenhanyhisin-cloud/veritext) (auditable text consistency checking). Same philosophy: state the hypothesis, show the evidence, audit your own instrument, publish the null results.
