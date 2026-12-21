@@ -56,6 +56,8 @@ A separate proposal applies the same coding discipline to claim attribution in a
 
 A second proposal turns the activation construct into a coding manual: unit type, information status, centering status, distance in EDUs, competitor antecedents, and bias controls. It is also a proposal only — no data, no result. See [`docs/discourse-activation-manual.md`](docs/discourse-activation-manual.md).
 
+A third proposal adds guardrails for agent-generated text: declare the unit of analysis (model / system / environment), record where the context came from, and do not treat a model's self-report as evidence of activation. See [`docs/agentic-guardrails.md`](docs/agentic-guardrails.md). It is also a proposal only.
+
 ## Related
 
 [bias-lens](https://github.com/momenhanyhisin-cloud/bias-lens) (auditing AI-text detectors) and [veritext](https://github.com/momenhanyhisin-cloud/veritext) (auditable text consistency checking). Same philosophy: state the hypothesis, show the evidence, audit your own instrument, publish the null results.
