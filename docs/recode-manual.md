@@ -3,7 +3,7 @@
 状态：**前瞻性提案，未对现有 60 个 token 使用，也不改变 `REPORT.md` 的任何数字。**
 本手册把 [`discourse-activation-manual.md`](discourse-activation-manual.md) 的字段和
 [`deixis-as-sentence-category.md`](deixis-as-sentence-category.md) 的 `position` 变量合成一份
-可执行的编码表。`data/recode_template.csv` 是 60 行空表（只有 id 与 form），没有填入任何编码。
+可执行的编码表。`data/recode_template.csv` 是 60 行空表，含 id、form 以及 P/T/F 三句上下文，没有填入任何编码。
 
 ## 1. 什么时候用
 
@@ -32,13 +32,14 @@
 
 ## 4. 编码流程
 
-1. 生成空表：`python -m deixis recode-template --out data/recode_template.csv`。
+1. 生成空表：`python -m deixis recode-template --out data/recode_template.csv`。模板已带 `preceding_sentence`、`target_sentence`、`following_sentence` 三列，编码员不必再另开 `tokens.csv` 对照。
 2. 复制为 `recode_A.csv` 与 `recode_B.csv`，两位编码员**背靠背**独立填写；不得看对方文件，不得看假设方向。
 3. 填完后运行一致性检查：
    `python -m deixis agreement --a recode_A.csv --b recode_B.csv --json results/recode_agreement.json`
 4. 工具会拒绝空值、非法值、重复 id，以及两人 id 集合不一致的输入（退出码 2），避免悄悄丢掉样本。
 5. 对每个字段报告一致率和 Cohen's kappa；某一字段在两人中只有一个取值时 kappa 无定义，工具显示 `undefined`。
-6. 先讨论分歧、修订判据，再重新独立编码；**不得只改一方使数字好看**。修订记录写进预注册文件。
+6. 导出分歧单元格：`python -m deixis disagreements --a recode_A.csv --b recode_B.csv --out disagreements.csv`。每行一个分歧单元格，含 `value_a`、`value_b`、空白的 `resolved_value` 与 `note`，供两位编码员逐条讨论、记录裁定依据。
+7. 先讨论分歧、修订判据，再重新独立编码；**不得只改一方使数字好看**。修订记录写进预注册文件。
 
 ## 5. 报告口径
 
@@ -49,6 +50,7 @@
 
 ## 6. 文件
 
-- 模板：`data/recode_template.csv`（空表，不含编码）
+- 模板：`data/recode_template.csv`（空表，含 P/T/F 上下文，不含编码）
+- 分歧导出：`python -m deixis disagreements`，只导出不一致单元格，不自动改任何一方标签
 - 工具：`deixis/recode.py`，CLI 入口见 `deixis/__main__.py`
 - 测试：`tests/test_recode.py`

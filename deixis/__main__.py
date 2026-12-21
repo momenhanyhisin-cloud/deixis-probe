@@ -1,11 +1,11 @@
-"""CLI: python -m deixis <analyze|recode-template|agreement>."""
+"""CLI: python -m deixis <analyze|recode-template|agreement|disagreements>."""
 
 from __future__ import annotations
 
 import argparse
 
 from .analysis import main as analyze
-from .recode import main_agreement, main_template
+from .recode import main_agreement, main_disagreements, main_template
 
 
 def main(argv=None) -> int:
@@ -18,6 +18,10 @@ def main(argv=None) -> int:
     ag.add_argument("--a", required=True)
     ag.add_argument("--b", required=True)
     ag.add_argument("--json", help="write agreement JSON to this path")
+    dg = sub.add_parser("disagreements", help="export disagreeing cells for adjudication")
+    dg.add_argument("--a", required=True)
+    dg.add_argument("--b", required=True)
+    dg.add_argument("--out", required=True)
     args = p.parse_args(argv)
     if args.cmd == "analyze":
         analyze()
@@ -27,6 +31,9 @@ def main(argv=None) -> int:
         from pathlib import Path
         return main_agreement(Path(args.a), Path(args.b),
                               Path(args.json) if args.json else None)
+    elif args.cmd == "disagreements":
+        from pathlib import Path
+        return main_disagreements(Path(args.a), Path(args.b), Path(args.out))
     return 0
 
 

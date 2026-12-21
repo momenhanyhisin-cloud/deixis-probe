@@ -6,8 +6,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from deixis.recode import (FIELDS, RecodeError, agreement, cohen_kappa,
-                           template_rows, write_template)
+from deixis.recode import (FIELDS, HEADER, RecodeError, agreement, cohen_kappa,
+                           template_rows, write_disagreements, write_template)
 from deixis import recode
 
 
@@ -30,6 +30,10 @@ class TestRecode(unittest.TestCase):
         self.assertEqual(len(rows), 60)
         self.assertTrue(all(r["unit_type"] == "" and r["note"] == "" for r in rows))
         self.assertEqual(rows[0]["id"], "1")
+        self.assertIn("preceding_sentence", rows[0])
+        self.assertIn("target_sentence", rows[0])
+        self.assertIn("following_sentence", rows[0])
+        self.assertTrue(rows[0]["target_sentence"])
 
     def test_write_template_copies_forms(self):
         with tempfile.TemporaryDirectory() as d:
@@ -49,7 +53,7 @@ class TestRecode(unittest.TestCase):
         import csv as _csv
         p = d / name
         with p.open("w", encoding="utf-8", newline="") as fh:
-            w = _csv.DictWriter(fh, fieldnames=["id", "form"] + FIELDS + ["note"])
+            w = _csv.DictWriter(fh, fieldnames=HEADER)
             w.writeheader()
             w.writerows(rows)
         return p
@@ -96,9 +100,34 @@ class TestRecode(unittest.TestCase):
                 with self.assertRaises(RecodeError):
                     agreement(a, b)
 
+    def test_disagreements_export_leaves_resolution_blank(self):
+        base = fill_rows(template_rows(), {
+            "unit_type": ["determiner"] * 60, "mention_type": ["definite_NP"] * 60,
+            "information_status": ["discourse_old"] * 60, "grammatical_role": ["subject"] * 60,
+            "centering_status": ["Cb_continue"] * 60, "distance_sentences": ["0"] * 60,
+            "competitor": ["0"] * 60, "position": ["NA"] * 60,
+        })
+        other = [dict(r) for r in base]
+        other[0]["information_status"] = "inferrable"
+        with tempfile.TemporaryDirectory() as d:
+            a = self._write(Path(d), "a.csv", base)
+            b = self._write(Path(d), "b.csv", other)
+            out = Path(d) / "disagreements.csv"
+            n = write_disagreements(a, b, out)
+            rows = list(csv.DictReader(out.open(encoding="utf-8")))
+        self.assertEqual(n, 1)
+        self.assertEqual(rows[0]["field"], "information_status")
+        self.assertEqual(rows[0]["value_a"], "discourse_old")
+        self.assertEqual(rows[0]["value_b"], "inferrable")
+        self.assertEqual(rows[0]["resolved_value"], "")
+        self.assertEqual(rows[0]["note"], "")
+
     def test_cli_exit_2_on_missing_file(self):
         self.assertEqual(recode.main_agreement(Path("does-not-exist-a.csv"),
                                                Path("does-not-exist-b.csv")), 2)
+        self.assertEqual(recode.main_disagreements(Path("does-not-exist-a.csv"),
+                                                   Path("does-not-exist-b.csv"),
+                                                   Path("out.csv")), 2)
 
 
 if __name__ == "__main__":

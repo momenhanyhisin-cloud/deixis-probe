@@ -41,7 +41,8 @@ DOMAINS = {
     "position": ["topic", "subject", "object", "other", "NA"],
 }
 
-HEADER = ["id", "form"] + FIELDS + ["note"]
+CONTEXT_COLS = ["preceding_sentence", "target_sentence", "following_sentence"]
+HEADER = ["id", "form"] + CONTEXT_COLS + FIELDS + ["note"]
 
 
 class RecodeError(ValueError):
@@ -51,7 +52,14 @@ class RecodeError(ValueError):
 def template_rows(tokens_path: Path = TOKENS) -> list[dict]:
     rows = []
     for t in load_tokens(tokens_path):
-        row = {"id": str(t.id), "form": t.form, "note": ""}
+        row = {
+            "id": str(t.id),
+            "form": t.form,
+            "preceding_sentence": t.p,
+            "target_sentence": t.t,
+            "following_sentence": t.f,
+            "note": "",
+        }
         row.update({f: "" for f in FIELDS})
         rows.append(row)
     return rows
@@ -154,9 +162,39 @@ def agreement(path_a: Path, path_b: Path) -> dict:
     }
 
 
+def write_disagreements(path_a: Path, path_b: Path, out: Path) -> int:
+    """Write only the disagreeing cells for adjudication, one row per cell."""
+    result = agreement(path_a, path_b)
+    a = _read_codes(path_a)
+    b = _read_codes(path_b)
+    forms = {}
+    for tok in load_tokens():
+        forms[str(tok.id)] = tok.form
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(
+            fh,
+            fieldnames=["id", "form", "field", "value_a", "value_b",
+                        "resolved_value", "note"],
+        )
+        w.writeheader()
+        for d in result["disagreements"]:
+            w.writerow({
+                "id": d["id"],
+                "form": forms.get(d["id"], ""),
+                "field": d["field"],
+                "value_a": d["a"],
+                "value_b": d["b"],
+                "resolved_value": "",
+                "note": "",
+            })
+    return len(result["disagreements"])
+
+
 def main_template(out: Path) -> None:
     path = write_template(out)
-    print(f"wrote {path} ({len(template_rows())} blank rows)")
+    print(f"wrote {path} ({len(template_rows())} blank rows, with P/T/F context)")
 
 
 def main_agreement(path_a: Path, path_b: Path, out: Path | None = None) -> int:
@@ -173,4 +211,14 @@ def main_agreement(path_a: Path, path_b: Path, out: Path | None = None) -> int:
         k = "undefined" if r["kappa"] is None else f"{r['kappa']:.3f}"
         print(f"{f:20s} {r['agree']:>6d} {r['agreement']:>6.2f} {k:>7s}")
     print(f"{len(res['disagreements'])} disagreement(s) over {res['n_tokens']} tokens")
+    return 0
+
+
+def main_disagreements(path_a: Path, path_b: Path, out: Path) -> int:
+    try:
+        n = write_disagreements(path_a, path_b, out)
+    except RecodeError as exc:
+        print(f"deixis disagreements: {exc}")
+        return 2
+    print(f"{n} disagreeing cell(s) -> {out}")
     return 0
