@@ -58,6 +58,12 @@ A second proposal turns the activation construct into a coding manual: unit type
 
 A third proposal adds guardrails for agent-generated text: declare the unit of analysis (model / system / environment), record where the context came from, and do not treat a model's self-report as evidence of activation. See [`docs/agentic-guardrails.md`](docs/agentic-guardrails.md). It is also a proposal only.
 
+A fourth proposal argues that deixis is a sentence-level semantic category rather
+than a lexical property, and adds a `position` coding variable (topic / subject /
+object / other) for the case where a corpus moves to a topic-prominent language.
+See [`docs/deixis-as-sentence-category.md`](docs/deixis-as-sentence-category.md).
+It is a proposal only and changes none of the 60 tokens.
+
 ## Related
 
 [bias-lens](https://github.com/momenhanyhisin-cloud/bias-lens) (auditing AI-text detectors) and [veritext](https://github.com/momenhanyhisin-cloud/veritext) (auditable text consistency checking). Same philosophy: state the hypothesis, show the evidence, audit your own instrument, publish the null results.
