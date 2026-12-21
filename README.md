@@ -10,8 +10,10 @@ The hypothesis comes from a Columbia School Linguistics data-collection assignme
 
 ```bash
 python -m deixis analyze                 # rerun the analysis (~0.1 s, pure stdlib)
-python -m unittest discover -s tests     # 16 tests
+python -m unittest discover -s tests     # 22 tests
 python -m deixis.plots                   # regenerate the figure (needs matplotlib)
+python -m deixis recode-template --out data/recode_template.csv   # blank 60-row recode sheet
+python -m deixis agreement --a recode_A.csv --b recode_B.csv      # per-field agreement + kappa
 ```
 
 No dependencies for the analysis itself: Python standard library only. Fisher's exact test is implemented from the hypergeometric distribution and checked against known reference values (including Fisher's tea-tasting example).
@@ -54,7 +56,7 @@ Re-checking the 60 tokens against the collection's own inclusion criteria found:
 
 A separate proposal applies the same coding discipline to claim attribution in academic abstracts: do "this study / these results" and "that literature / those studies" mark own-study vs prior-work reference? It is a proposal only — no data, no result. See [`docs/claim-attribution-extension.md`](docs/claim-attribution-extension.md).
 
-A second proposal turns the activation construct into a coding manual: unit type, information status, centering status, distance in EDUs, competitor antecedents, and bias controls. It is also a proposal only — no data, no result. See [`docs/discourse-activation-manual.md`](docs/discourse-activation-manual.md).
+A second proposal turns the activation construct into a coding manual: unit type, information status, centering status, distance in EDUs, competitor antecedents, and bias controls. It is also a proposal only — no data, no result. See [`docs/discourse-activation-manual.md`](docs/discourse-activation-manual.md). The proposed fields are now consolidated into an executable manual and blank template in [`docs/recode-manual.md`](docs/recode-manual.md) and `data/recode_template.csv`; `python -m deixis agreement` checks two independent coding files for completeness and reports per-field Cohen's kappa. The template contains no labels, and the original 60-token codes and results are unchanged.
 
 A third proposal adds guardrails for agent-generated text: declare the unit of analysis (model / system / environment), record where the context came from, and do not treat a model's self-report as evidence of activation. See [`docs/agentic-guardrails.md`](docs/agentic-guardrails.md). It is also a proposal only.
 
