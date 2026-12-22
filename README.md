@@ -65,7 +65,17 @@ A fourth proposal argues that deixis is a sentence-level semantic category rathe
 than a lexical property, and adds a `position` coding variable (topic / subject /
 object / other) for the case where a corpus moves to a topic-prominent language.
 See [`docs/deixis-as-sentence-category.md`](docs/deixis-as-sentence-category.md).
-It is a proposal only and changes none of the 60 tokens.
+It is a proposal only and changes none of the 60 tokens. Checked against the
+2025 fifth edition of *语言学纲要* on 2026-12-22: the note now keeps the textbook's
+narrower formulation and does not generalise to a blanket 'topic-prominent' claim
+(K162–K655).
+
+A design note on **causal masks, KV cache and intervention probes** — why a causal
+decoder cannot see `after_window` antecedents, why KV cache and FlashAttention change
+memory rather than visibility or the attention formula, and a minimal-pair substitution
+probe with fields D-P1–D-P5 — is in
+[`docs/causal-masking-and-kv-cache.md`](docs/causal-masking-and-kv-cache.md). It is a
+proposal and changes none of the 60 tokens.
 
 ## Related
 
