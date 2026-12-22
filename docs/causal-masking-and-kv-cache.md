@@ -2,8 +2,8 @@
 
 This design note extends `context-window-and-deixis.md` with implementation
 details from jshn9515, *Deep Learning Notes* (chs. 9, 10, 18; K745–K753,
-K759–K761). It changes no code, no coding template and none of the 60 coded
-tokens. It is a proposal for how to run and report a probe.
+K759–K761). The design part changes no existing rule or coding template and
+none of the 60 coded tokens; section 5 adds an opt-in template/validator.
 
 ## 1. Three implementation facts that affect coding
 
@@ -69,3 +69,22 @@ says: when an automatic or model-assisted probe is reported alongside human
 codes, the probe must name the mask, cache and measure. A model's self-report
 ("I resolved it to A") remains inadmissible as evidence, as stated in
 `agentic-guardrails.md`.
+
+## 5. Implemented: `probe-template` / `probe-check`
+
+D-P1–D-P5 are now a reporting gate in `deixis/probe.py`:
+
+```bash
+python -m deixis probe-template --out data/probe_template.csv
+python -m deixis probe-check --csv data/probe_template.csv
+```
+
+One CSV row is one minimal pair: `prompt_a`/`prompt_b` (D-P1), a named `measure`
+with four numbers `measure_base`, `measure_swap_roles`, `measure_no_antecedent`
+and `measure_outside_window` (D-P2, D-P3), `checkpoint`/`cache_type`/
+`cache_window`/`decoding`/`temperature`/`seed` (D-P4), and `null_reported`/
+`notes` for the null result (D-P5). The checker rejects an empty table, duplicate
+ids, identical prompts, non-numeric measures, a sliding cache without a window,
+or sampled decoding without temperature and seed. Exit 0 means complete, 1 means
+incomplete. It is a template/validator only: no model is run and none of the 60
+tokens are changed.

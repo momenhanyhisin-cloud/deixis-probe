@@ -1,4 +1,4 @@
-"""CLI: python -m deixis <analyze|recode-template|agreement|disagreements>."""
+"""CLI: python -m deixis <analyze|recode-template|agreement|disagreements|probe-template|probe-check>."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import argparse
 
 from .analysis import main as analyze
 from .recode import main_agreement, main_disagreements, main_template
+from .probe import check_file as probe_check, render as probe_render, write_template as probe_template
 
 
 def main(argv=None) -> int:
@@ -22,6 +23,11 @@ def main(argv=None) -> int:
     dg.add_argument("--a", required=True)
     dg.add_argument("--b", required=True)
     dg.add_argument("--out", required=True)
+    pt = sub.add_parser("probe-template", help="write the D-P1–D-P5 minimal-pair probe template")
+    pt.add_argument("--out", default="data/probe_template.csv")
+    pc = sub.add_parser("probe-check", help="validate a completed D-P1–D-P5 probe CSV")
+    pc.add_argument("--csv", required=True)
+    pc.add_argument("--json", help="write result JSON")
     args = p.parse_args(argv)
     if args.cmd == "analyze":
         analyze()
@@ -34,6 +40,16 @@ def main(argv=None) -> int:
     elif args.cmd == "disagreements":
         from pathlib import Path
         return main_disagreements(Path(args.a), Path(args.b), Path(args.out))
+    elif args.cmd == "probe-template":
+        print(f"probe template -> {probe_template(args.out)}")
+    elif args.cmd == "probe-check":
+        from pathlib import Path
+        import json
+        rep = probe_check(args.csv)
+        print(probe_render(rep))
+        if args.json:
+            Path(args.json).write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return 0 if rep["ok"] else 1
     return 0
 
 
