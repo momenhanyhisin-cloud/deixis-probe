@@ -10,11 +10,13 @@ The hypothesis comes from a Columbia School Linguistics data-collection assignme
 
 ```bash
 python -m deixis analyze                 # rerun the analysis (~0.1 s, pure stdlib)
-python -m unittest discover -s tests     # 23 tests
+python -m unittest discover -s tests     # 29 tests
 python -m deixis.plots                   # regenerate the figure (needs matplotlib)
 python -m deixis recode-template --out data/recode_template.csv   # blank 60-row recode sheet
 python -m deixis agreement --a recode_A.csv --b recode_B.csv      # per-field agreement + kappa
 python -m deixis disagreements --a recode_A.csv --b recode_B.csv --out disagreements.csv
+python -m deixis probe-template --out data/probe_template.csv   # blank D-P1–D-P5 probe sheet
+python -m deixis probe-check --csv data/probe_template.csv      # validate a completed probe sheet
 ```
 
 No dependencies for the analysis itself: Python standard library only. Fisher's exact test is implemented from the hypergeometric distribution and checked against known reference values (including Fisher's tea-tasting example).
@@ -74,8 +76,8 @@ A design note on **causal masks, KV cache and intervention probes** — why a ca
 decoder cannot see `after_window` antecedents, why KV cache and FlashAttention change
 memory rather than visibility or the attention formula, and a minimal-pair substitution
 probe with fields D-P1–D-P5 — is in
-[`docs/causal-masking-and-kv-cache.md`](docs/causal-masking-and-kv-cache.md). It is a
-proposal and changes none of the 60 tokens.
+[`docs/causal-masking-and-kv-cache.md`](docs/causal-masking-and-kv-cache.md). D-P1–D-P5
+now have a template/validator (`probe-template`, `probe-check`); the 60 tokens are unchanged.
 
 ## Related
 
