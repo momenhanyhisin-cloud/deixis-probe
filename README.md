@@ -83,7 +83,7 @@ A design note on **clustering and mixture boundaries** — why K-means/GMM compo
 
 ## Related
 
-[bias-lens](https://github.com/momenhanyhisin-cloud/bias-lens) (auditing AI-text detectors) and [veritext](https://github.com/momenhanyhisin-cloud/veritext) (auditable text consistency checker). Same philosophy: state the hypothesis, show the evidence, audit your own instrument, publish the null results.
+[bias-lens](https://github.com/momenhanyhisin-cloud/bias-lens) (auditing AI-text detectors) and [veritext](https://github.com/momenhanyhisin-cloud/veritext) (auditable text consistency checking). Same philosophy: state the hypothesis, show the evidence, audit your own instrument, publish the null results.
 
 ## License
 
