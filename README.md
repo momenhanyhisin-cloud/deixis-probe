@@ -81,6 +81,8 @@ now have a template/validator (`probe-template`, `probe-check`); the 60 tokens a
 
 A design note on **clustering and mixture boundaries** — why K-means/GMM components, CRP/Dirichlet priors and PCA axes cannot be named as deixis types without a pre-registered external criterion — is in [`docs/clustering-and-mixture-boundaries.md`](docs/clustering-and-mixture-boundaries.md). It proposes D-C1–D-C5 and leaves the existing coding and probes unchanged.
 
+A design note on **long context, attention and state capacity** — separating "inside the input window", "cached in KV" and "compressed into a fixed state", the bit-capacity limit of recurrent memory, and why a failed distant probe is not automatically a failed anaphor — is in [`docs/long-context-state-and-attention-probe-boundaries.md`](docs/long-context-state-and-attention-probe-boundaries.md). It proposes D-LC1–D-LC5 as reporting fields and leaves the 60 tokens unchanged.
+
 ## Related
 
 [bias-lens](https://github.com/momenhanyhisin-cloud/bias-lens) (auditing AI-text detectors) and [veritext](https://github.com/momenhanyhisin-cloud/veritext) (auditable text consistency checking). Same philosophy: state the hypothesis, show the evidence, audit your own instrument, publish the null results.
