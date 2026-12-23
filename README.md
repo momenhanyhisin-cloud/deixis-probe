@@ -79,9 +79,11 @@ probe with fields D-P1–D-P5 — is in
 [`docs/causal-masking-and-kv-cache.md`](docs/causal-masking-and-kv-cache.md). D-P1–D-P5
 now have a template/validator (`probe-template`, `probe-check`); the 60 tokens are unchanged.
 
+A design note on **clustering and mixture boundaries** — why K-means/GMM components, CRP/Dirichlet priors and PCA axes cannot be named as deixis types without a pre-registered external criterion — is in [`docs/clustering-and-mixture-boundaries.md`](docs/clustering-and-mixture-boundaries.md). It proposes D-C1–D-C5 and leaves the existing coding and probes unchanged.
+
 ## Related
 
-[bias-lens](https://github.com/momenhanyhisin-cloud/bias-lens) (auditing AI-text detectors) and [veritext](https://github.com/momenhanyhisin-cloud/veritext) (auditable text consistency checking). Same philosophy: state the hypothesis, show the evidence, audit your own instrument, publish the null results.
+[bias-lens](https://github.com/momenhanyhisin-cloud/bias-lens) (auditing AI-text detectors) and [veritext](https://github.com/momenhanyhisin-cloud/veritext) (auditable text consistency checker). Same philosophy: state the hypothesis, show the evidence, audit your own instrument, publish the null results.
 
 ## License
 
